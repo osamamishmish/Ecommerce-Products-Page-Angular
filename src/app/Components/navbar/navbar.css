@@ -27,3 +27,10 @@ a h1{
   height:auto;
 
 }
+.hovered{
+  text-decoration:underline;
+  text-decoration-color: hsl(26, 100%, 55%);
+  text-decoration-thickness: 2px;
+  text-underline-offset:33px;
+
+}
