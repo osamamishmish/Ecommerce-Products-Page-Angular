@@ -1,6 +1,6 @@
 export interface Products {
   id:number;
-  tilte:string;
+  tille:string;
   description:string;
   price:number;
   discountPercentage:number;
