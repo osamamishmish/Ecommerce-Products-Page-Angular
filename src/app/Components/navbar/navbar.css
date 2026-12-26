@@ -1,0 +1,29 @@
+.container-fluid{
+  display:flex;
+  flex-flow:row;
+  justify-content:space-between;
+  /* box-sizing:border-box; */
+}
+ul{
+  display:flex;
+  justify-content:space-between;
+}
+ul li{
+  margin-left:20px;
+}
+.right-side{
+  display: flex;
+  flex-flow: row;
+  justify-content:flex-end;
+  align-items:center;
+  margin-right: auto;
+  gap:10px;
+}
+a h1{
+  color:hsl(26, 100%, 55%);
+}
+.user img{
+  width:50px;
+  height:auto;
+
+}

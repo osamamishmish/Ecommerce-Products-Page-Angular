@@ -1,0 +1,12 @@
+.container {
+  width: 90%;
+  margin-inline: auto; /* centers the container */
+}
+
+app-navbar {
+  display: block;
+  border-bottom: 1px solid hsl(25, 100%, 94%);
+  border-radius: 5px;
+  overflow: hidden; /* keeps the navbar background inside the corners */
+  margin-top: 1rem;
+}
