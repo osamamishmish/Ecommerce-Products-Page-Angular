@@ -40,3 +40,28 @@ hr{
 .carousel-item img{
   height:400px;
 }
+button{
+  background-color:hsl(26, 100%, 55%);
+  color:white;
+  margin-left:20px;
+}
+.card-text{
+ color:black;
+ font-weight: bold;
+ text-align:center;
+}
+.title{
+  text-align:center;
+
+  font-size:larger;
+  font-weight:bolder;
+}
+.card{
+  background-color:hsl(220, 14%, 75%);
+}
+.card-body span{
+  color:hsl(26, 100%, 55%);
+  font-size:larger;
+  font-weight: bold;
+  text-align:center;
+}

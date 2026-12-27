@@ -25,11 +25,14 @@
 
   @for (product of products(); track product.id; let i = $index) {
     <div class="carousel-item" [class.active]="i === 0">
-      <img
-        [src]="product.image"
-        class="d-block w-100 rounded-5"
-        [alt]="product.title"
-      >
+     <div class="card">
+      <div class="card-body">
+    <img [src]="product.image" class="card-img" alt="...">
+    <h5 class="mt-2 mb-0 title">{{product.title}}</h5>
+    <p class="card-text fg-2">{{product.description}}</p>
+    <span class="fg-3">{{product.price}} $</span>
+  </div>
+</div>
     </div>
   }
 
