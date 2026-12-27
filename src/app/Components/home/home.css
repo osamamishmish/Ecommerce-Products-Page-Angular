@@ -19,6 +19,7 @@ hr{
   width:100%;
   background-color:hsl(25, 100%, 94%);
   height:2px;
+  margin-top:25px;
 
 }
 .all-products{
@@ -64,4 +65,215 @@ button{
   font-size:larger;
   font-weight: bold;
   text-align:center;
+}
+/* .subscription{
+  display: flex;
+  flex-flow:row;
+  background-color:white;
+  color:black;
+  border:3px solid hsl(25, 100%, 94%);
+  border-radius:20px;
+  justify-content: space-between;
+  align-items:center;
+}
+.logo-container{
+  display: flex;
+  flex-flow:column;
+  width:40%;
+  text-align:center;
+
+
+}
+.logo-container h2{
+  color:hsl(26, 100%, 55%);
+}
+.logo-container p{
+  color:hsl(219, 9%, 45%);
+
+}
+.user-mail{
+  display:flex;
+  flex-flow:row;
+  width:40%;
+  justify-content:space-around;
+}
+.user-mail button{
+  border:1px solid hsl(26, 100%, 55%);
+  border-radius:20px;
+}
+.user-mail input{
+  border:2px solid hsl(219, 9%, 45%);
+  background-color: white;
+  color:black;
+  border-radius: 20px;
+} */
+.subscription {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  gap: 40px;
+
+  padding: 40px 6%;
+  background-color: #fff8f2;
+  color: #242424;
+
+  border: 1px solid #ffe4d1;
+  border-radius: 24px;
+}
+
+/* Logo and Description */
+
+.logo-container {
+  display: flex;
+  flex-direction: column;
+  width: 45%;
+}
+
+.logo-container h2 {
+  font-size: 2rem;
+  font-weight: 800;
+  margin-bottom: 12px;
+  color: hsl(26, 100%, 55%);
+}
+
+.logo-container h2 span {
+  color: #242424;
+}
+
+.logo-container p {
+  color: #68707d;
+  font-size: 0.95rem;
+  line-height: 1.8;
+  margin: 0;
+  max-width: 550px;
+}
+
+/* Email Subscription */
+
+.user-mail {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 45%;
+}
+
+.input-wrapper {
+  flex: 1;
+}
+
+.user-mail input {
+  width: 100%;
+  padding: 15px 18px;
+
+  border: 1px solid #e1e1e1;
+  border-radius: 30px;
+  outline: none;
+
+  background-color: white;
+  color: #242424;
+
+  font-size: 0.9rem;
+  transition: 0.3s;
+}
+
+.user-mail input:focus {
+  border-color: hsl(26, 100%, 55%);
+  box-shadow: 0 0 0 3px hsla(26, 100%, 55%, 0.12);
+}
+
+.user-mail button {
+  padding: 15px 25px;
+
+  border: none;
+  border-radius: 30px;
+
+  background-color: hsl(26, 100%, 55%);
+  color: white;
+
+  font-size: 0.9rem;
+  font-weight: 600;
+  white-space: nowrap;
+
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.user-mail button:hover {
+  background-color: hsl(26, 100%, 45%);
+  transform: translateY(-2px);
+}
+
+/* Tablet */
+
+@media (max-width: 992px) {
+  .subscription {
+    gap: 25px;
+    padding: 35px 4%;
+  }
+
+  .logo-container,
+  .user-mail {
+    width: 50%;
+  }
+
+  .user-mail button {
+    padding: 14px 18px;
+  }
+}
+
+/* Mobile */
+
+@media (max-width: 768px) {
+  .subscription {
+    flex-direction: column;
+    align-items: stretch;
+    text-align: center;
+    gap: 25px;
+    padding: 35px 22px;
+  }
+
+  .logo-container {
+    width: 100%;
+    align-items: center;
+  }
+
+  .logo-container p {
+    max-width: 500px;
+  }
+
+  .user-mail {
+    width: 100%;
+  }
+}
+
+/* Small Mobile */
+
+@media (max-width: 480px) {
+  .subscription {
+    padding: 30px 18px;
+    border-radius: 18px;
+  }
+
+  .logo-container h2 {
+    font-size: 1.7rem;
+  }
+
+  .logo-container p {
+    font-size: 0.85rem;
+  }
+
+  .user-mail {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .input-wrapper,
+  .user-mail button {
+    width: 100%;
+  }
+
+  .user-mail button {
+    padding: 14px;
+  }
 }
