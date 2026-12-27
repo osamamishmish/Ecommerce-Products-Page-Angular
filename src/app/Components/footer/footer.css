@@ -1,0 +1,41 @@
+.footer-container{
+  background-color:black;
+  height:200px;
+  color:white;
+  display:flex;
+  flex-flow:row;
+  justify-content:space-around;
+  align-items: center;
+  border-radius:20px;
+
+}
+.sections{
+  display:flex;
+  flex-flow:column;
+  gap:10px;
+}
+.sections a{
+  color:white;
+  text-decoration: none;
+}
+.sections a:hover{
+  color:hsl(26, 100%, 55%);
+  cursor: pointer;
+}
+h2{
+    color:hsl(26, 100%, 55%);
+
+}
+.icons{
+  display: flex;
+  justify-content:space-between;
+  gap:10px;
+}
+.icons a {
+  text-decoration: none;
+
+}
+.icons a i {
+  color:hsl(26, 100%, 55%);
+  font-size:x-large;
+}
