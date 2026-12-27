@@ -21,3 +21,22 @@ hr{
   height:2px;
 
 }
+.all-products{
+  height:fit-content;
+  display:flex;
+  justify-content:center;
+  /* width:100%; */
+  flex-flow:column;
+}
+.all-products h1{
+  display: flex;
+  justify-content:center;
+}
+.carusel-button{
+  width:fit-content;
+  margin-left:auto;
+  margin-right:auto;
+}
+.carousel-item img{
+  height:400px;
+}

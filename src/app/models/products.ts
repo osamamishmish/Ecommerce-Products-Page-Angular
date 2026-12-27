@@ -1,19 +1,19 @@
 export interface Products {
   id:number;
-  tille:string;
+  title:string;
   description:string;
   price:number;
   discountPercentage:number;
   stock:number;
-  tags:string[];
   image:string;
-  thumbnail:string;
+  category:string;
+
 }
 
-export interface Reviews {
-  rating:number;
-  comment:string;
-  date:Date;
-  reviewName:string;
-  email:string;
-}
+// export interface Reviews {
+//   rating:number;
+//   comment:string;
+//   date:Date;
+//   reviewName:string;
+//   email:string;
+// }
