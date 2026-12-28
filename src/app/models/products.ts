@@ -1,4 +1,4 @@
-export interface Products {
+export interface ProductsDetails {
   id:number;
   title:string;
   description:string;
