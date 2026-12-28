@@ -1,6 +1,6 @@
-import { Component, inject ,signal} from '@angular/core';
+import { Component, inject, signal, computed, OnInit } from '@angular/core';
 import { ProductsService } from '../../Services/products';
-import {ProductsDetails} from "../../models/products"
+import { ProductsDetails } from '../../models/products';
 
 @Component({
   selector: 'app-products',
@@ -8,21 +8,51 @@ import {ProductsDetails} from "../../models/products"
   templateUrl: './products.html',
   styleUrl: './products.css',
 })
-export class Products {
-   private productsService = inject(ProductsService);
+export class Products implements OnInit {
 
-  products = signal<ProductsDetails[]>([]);
+  private productsService = inject(ProductsService);
 
-  ngOnInit(): void {
-    this.productsService.getProductsByCategory('Electronics')
-      .subscribe({
-        next: (data) => {
-          this.products.set(data);
-        },
-        error: (err) => {
-          console.error(err);
-        }
-      });
+  allProducts = signal<ProductsDetails[]>([]);
+
+  selectedCategory = signal<string>('All');
+
+ categories = [
+  'All',
+  'electronics',
+  'fashion',
+  'home',
+  'accessories',
+  'sports'
+];
+
+  products = computed(() => {
+  const category = this.selectedCategory().toLowerCase();
+
+  if (category === 'all') {
+    return this.allProducts();
   }
 
+  return this.allProducts().filter(
+    product => product.category?.toLowerCase() === category
+  );
+});
+  changeCategory(category: string): void {
+    console.log('Selected category:', category);
+    this.selectedCategory.set(category);
+  }
+
+  ngOnInit(): void {
+    this.productsService.getProducts().subscribe({
+      next: (data) => {
+        console.log('All products:', data);
+        console.log('Available categories:', [...new Set(data.map(p => p.category))]);
+ console.table(
+  [...new Set(data.map(p => p.category))]
+);
+        this.allProducts.set(data);
+      },
+      error: (err) => console.error(err)
+    });
+
+  }
 }

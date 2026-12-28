@@ -1,1 +1,52 @@
-<p>products works!</p>
+<div class="container-fluid products">
+
+  <h1>Our Products</h1>
+
+  <!-- Categories -->
+  <div class="categories d-flex gap-3 flex-wrap mb-4">
+
+    @for (category of categories; track category) {
+      <button
+        class="btn"
+        [class.active]="selectedCategory() === category"
+        (click)="changeCategory(category)">
+
+        {{ category }}
+
+      </button>
+    }
+
+  </div>
+
+<div id="carouselVariable" class="carousel carousel-auto slide" data-bs-ends="stop" style="--bs-carousel-items-gap: 1rem;">
+  <div class="d-flex justify-content-center align-items-center carusel-btn">
+
+    <div>
+      <button class="btn-icon btn-sm" type="button" data-bs-target="#carouselVariable" data-bs-slide="prev" style="--bs-carousel-control-icon-width: 1rem;">
+        <span class="carousel-icon-prev" aria-hidden="true"></span>
+        <span class="visually-hidden">Previous</span>
+      </button>
+      <button class="btn-icon btn-sm" type="button" data-bs-target="#carouselVariable" data-bs-slide="next" style="--bs-carousel-control-icon-width: 1rem;">
+        <span class="carousel-icon-next" aria-hidden="true"></span>
+        <span class="visually-hidden">Next</span>
+      </button>
+    </div>
+  </div>
+  <div class="carousel-inner">
+     @for (product of products(); track product.id; let i = $index) {
+    <div class="carousel-item" [class.active]="i === 0">
+     <div class="card">
+      <div class="card-body">
+    <img [src]="product.image" class="card-img" alt="...">
+    <h5 class="mt-2 mb-0 title">{{product.title}}</h5>
+    <p class="card-text fg-2">{{product.description}}</p>
+    <span class="fg-3">{{product.price}} $</span>
+  </div>
+</div>
+    </div>
+  }
+
+</div>
+
+</div>
+

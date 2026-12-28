@@ -1,7 +1,7 @@
-import { Products } from './../../models/products';
+import { ProductsDetails } from './../../models/products';
 import { Component , inject ,signal } from '@angular/core';
 import { ProductsService } from '../../Services/products';
-// import productDetails from '../../../../public/Data/products.json';
+
 
 @Component({
   selector: 'app-home',
@@ -11,7 +11,7 @@ import { ProductsService } from '../../Services/products';
 })
 export class Home {
   private productsService = inject(ProductsService);
-  products = signal<Products[]>([]);
+  products = signal<ProductsDetails[]>([]);
   ngOnInit(): void {
     this.productsService.getProducts().subscribe({
       next: (data) => {
