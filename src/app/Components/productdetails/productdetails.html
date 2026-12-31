@@ -1,0 +1,58 @@
+<div class="container-fluid details-container">
+  @if(  theDetails(); as details){
+
+
+  <div class="product">
+    <img [src]="details.image" alt="" />
+    <div class="related-container">
+    <div id="carouselMultiple" class="carousel slide" data-bs-ends="stop" style="--bs-carousel-items: 3; --bs-carousel-items-gap: 1rem;">
+  <div class="d-flex justify-content-between align-items-center">
+    <h5 class="mb-0">Three at a time</h5>
+    <div>
+      <button class="btn-icon btn-sm" type="button" data-bs-target="#carouselMultiple" data-bs-slide="prev" style="--bs-carousel-control-icon-width: 1rem;">
+        <span class="carousel-icon-prev" aria-hidden="true"></span>
+        <span class="visually-hidden">Previous</span>
+      </button>
+      <button class="btn-icon btn-sm" type="button" data-bs-target="#carouselMultiple" data-bs-slide="next" style="--bs-carousel-control-icon-width: 1rem;">
+        <span class="carousel-icon-next" aria-hidden="true"></span>
+        <span class="visually-hidden">Next</span>
+      </button>
+    </div>
+  </div>
+  <div class="carousel-inner">
+    @for (related of relatedProducts(); track related.id) {
+
+    <div class="carousel-item">
+      <div class="card">
+          <div class="card-body">
+            <img [src]="related.image" class="card-img" alt="...">
+            <h5 class="mt-2 mb-0 title">{{related.title}}</h5>
+            <p class="card-text fg-2">{{related.description}}</p>
+            <span class="fg-3">{{related.price}} $</span>
+            <!-- <a class="btn btn-solid theme-inverse"  [routerLink]="['/details', product.id]">Buy</a> -->
+          </div>
+        </div>
+    </div>
+    }
+  </div>
+</div>
+
+  </div>
+  </div>
+  <div class="data">
+    <span>Sneakers</span>
+    <h1>{{details.title}}</h1>
+    <p>{{details.description}}</p>
+    <div class="price-container">
+    <button type="button" class="btn-outline theme-inverse">Inverse</button>
+    <button type="button" class="btn-solid theme-warning">Warning</button>
+    <div><button type="button" class="btn-outline theme-secondary">Secondary</button></div>
+    <span><button type="button" class="btn-solid theme-danger">Danger</button></span>
+    </div>
+<span><i class="bi bi-plus-circle"></i></span>
+<span></span>
+<span><i class="bi bi-dash-circle"></i></span>
+<button class="add">Add To Cart</button>
+  </div>
+ }
+</div>

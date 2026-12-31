@@ -1,0 +1,28 @@
+.details-container{
+  display:flex;
+  flex-flow:row;
+  justify-content:space-between;
+}
+.product{
+  display: flex;
+  flex-flow:column;
+  width:50%;
+  border:2px solid yellow;
+  /* justify-self: flex-start; */
+}
+.product img {
+  width:100%;
+}
+.data{
+  display: flex;
+  flex-flow: column;
+  /* align-items:center; */
+  /* justify-self:flex-end; */
+  justify-content:flex-start;
+  border:2px solid black;
+    width:40%;
+
+}
+/* .data p , .data h1{
+  text-align:center;
+} */

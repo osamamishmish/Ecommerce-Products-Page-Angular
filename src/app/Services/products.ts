@@ -18,9 +18,21 @@ export class ProductsService {
       map(products => products.find(product => product.id === id))
     );
   }
-  getProductsByCategory(category: string): Observable<ProductsDetails[]> {
-    return this.getProducts().pipe(
-      map(products => products.filter(product => product.category === category))
-    );
-  }
+ getRelatedProducts(id: number): Observable<ProductsDetails[]> {
+  return this.getProducts().pipe(
+    map(products => {
+      const selectedProduct = products.find(product => product.id === id);
+
+      if (!selectedProduct) {
+        return [];
+      }
+
+      return products.filter(
+        product =>
+          product.category === selectedProduct.category &&
+          product.id !== selectedProduct.id
+      );
+    })
+  );
+}
 }
